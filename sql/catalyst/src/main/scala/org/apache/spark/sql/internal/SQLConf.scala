@@ -1668,6 +1668,16 @@ object SQLConf {
     .booleanConf
     .createWithDefault(true)
 
+  val JVM_VECTORIZED_EXECUTION_ENABLED =
+    buildConf("spark.sql.jvmVectorized.execution.enabled")
+      .doc("When true, use the JVM vectorized implementation for Project and Filter operators. " +
+        "This keeps data in columnar batches between the vectorized file reader and the " +
+        "columnar Project/Filter operators, avoiding row-by-row materialization for supported " +
+        "expressions and types.")
+      .version("3.5.0")
+      .booleanConf
+      .createWithDefault(false)
+
   val WHOLESTAGE_CODEGEN_USE_ID_IN_CLASS_NAME =
     buildConf("spark.sql.codegen.useIdInClassName")
     .internal()
@@ -4777,6 +4787,8 @@ class SQLConf extends Serializable with Logging with SqlApiConf {
   def optimizerMetadataOnly: Boolean = getConf(OPTIMIZER_METADATA_ONLY)
 
   def wholeStageEnabled: Boolean = getConf(WHOLESTAGE_CODEGEN_ENABLED)
+
+  def jvmVectorizedExecutionEnabled: Boolean = getConf(JVM_VECTORIZED_EXECUTION_ENABLED)
 
   def wholeStageUseIdInClassName: Boolean = getConf(WHOLESTAGE_CODEGEN_USE_ID_IN_CLASS_NAME)
 
